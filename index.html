@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroTech | Supervisi&oacute;n Remota de Cultivos</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="hero" id="inicio">
+    <nav class="navbar">
+      <a class="brand" href="#inicio">AGRO<span>TECH</span></a>
+      <div class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#parte-2">Problema</a>
+        <a href="#parte-3">Datos</a>
+        <a href="#parte-4">Sistema</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#parte-5">Riego</a>
+      </div>
+    </nav>
+
+    <section class="hero-content">
+      <div class="hero-text">
+        <p class="tag">Agricultura de precisi&oacute;n &middot; IoT &middot; Sensor FC-28</p>
+        <h1>Supervisi&oacute;n Remota de Cultivos mediante plataforma web y sensor de humedad FC-28 aplicado a la Agricultura de Precisión</h1>
+        <p class="presenter">Presentado por: Jose Flores</p>
+        <p class="subtitle">Plataforma interactiva para monitorear humedad del suelo, visualizar datos y apoyar decisiones de riego en agricultura de precisi&oacute;n.</p>
+        <div class="hero-buttons">
+          <a href="#parte-1" class="btn primary">Ver proyecto</a>
+          <a href="#dashboard" class="btn secondary">Ver demostraci&oacute;n</a>
+        </div>
+      </div>
+
+      <aside class="hero-insights" aria-label="Carrusel de indicadores iniciales">
+        <div class="carousel-track" id="heroCarousel">
+          <article class="mini-chart-card active" data-slide="0">
+            <span>Humedad</span>
+            <canvas id="heroHumidityChart"></canvas>
+            <strong id="heroHumidity">72%</strong>
+          </article>
+          <article class="mini-chart-card" data-slide="1">
+            <span>Cobertura con riego</span>
+            <canvas id="heroCoverageChart"></canvas>
+            <strong>21.1%</strong>
+          </article>
+          <article class="mini-chart-card" data-slide="2">
+            <span>Ahorro potencial de agua</span>
+            <canvas id="heroWaterChart"></canvas>
+            <strong id="heroWaterSaving">40%</strong>
+          </article>
+          <article class="mini-chart-card" data-slide="3">
+            <span>Mejora de rendimiento</span>
+            <canvas id="heroYieldChart"></canvas>
+            <strong id="heroYield">15%</strong>
+          </article>
+        </div>
+      </aside>
+    </section>
+  </header>
+
+  <main>
+    <section class="section story-section" id="parte-1" data-step="parte-1">
+      <div class="story-copy">
+        <p class="tag">Agricultura de precisi&oacute;n</p>
+        <h2>Introducci&oacute;n a la agricultura de precisi&oacute;n</h2>
+        <p>La agricultura de precisi&oacute;n integra sensores, datos y plataformas web para tomar mejores decisiones en el cultivo.</p>
+        <ul class="talking-points">
+          <li>La agricultura de precisi&oacute;n permite medir antes de actuar.</li>
+          <li>El riego deja de depender solo de la observaci&oacute;n manual.</li>
+          <li>El proyecto se enfoca en humedad del suelo usando el sensor FC-28.</li>
+        </ul>
+        <a class="next-link" href="#parte-2">Problema del riego</a>
+      </div>
+      <div class="media-column">
+        <div class="video-stage">
+          <video src="assets/agro-presicion.mp4" controls preload="metadata" title="Introducci&oacute;n a la agricultura de precisi&oacute;n"></video>
+        </div>
+        <div class="featured-brand" aria-label="Referencia Yara">
+          <img src="assets/yara.png" alt="Logotipo de Yara" />
+          <div>
+            <span>Referente en agricultura de precisi&oacute;n</span>
+            <strong>Yara</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story-section alt" id="parte-2" data-step="parte-2">
+      <div class="story-copy">
+        <p class="tag">Problema agr&iacute;cola</p>
+        <h2>Problema del riego en Ecuador</h2>
+        <p>El riego tradicional puede desperdiciar agua, generar estr&eacute;s en el cultivo y exigir inspecciones constantes.</p>
+        <div class="cards three">
+          <article class="card"><h3>Agua</h3><p>El exceso de riego aumenta costos y reduce la eficiencia del recurso h&iacute;drico.</p></article>
+          <article class="card"><h3>Cultivo</h3><p>La falta o exceso de humedad afecta crecimiento, rendimiento y calidad.</p></article>
+          <article class="card"><h3>Tiempo</h3><p>La revisi&oacute;n manual obliga al agricultor a desplazarse con frecuencia.</p></article>
+        </div>
+        <a class="next-link" href="#parte-3">Datos de Ecuador</a>
+      </div>
+      <div class="media-column">
+        <div class="video-stage">
+          <video src="assets/problema-riego-ecuador.mp4" controls preload="metadata" title="Problema de riego en Ecuador"></video>
+        </div>
+        <div class="featured-brand netafim-brand" aria-label="Referencia Netafim">
+          <img src="assets/netafim.jpg" alt="Logotipo de Netafim" />
+          <div>
+            <span>Referente en soluciones de riego</span>
+            <strong>Netafim</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story-section" id="parte-3" data-step="parte-3">
+      <div class="story-copy">
+        <p class="tag">Datos de Ecuador</p>
+        <h2>Datos sobre irrigaci&oacute;n en Ecuador</h2>
+        <p>Las cifras muestran la necesidad de modernizar el riego agr&iacute;cola con soluciones medibles y accesibles.</p>
+        <div class="stats-panel compact">
+          <article class="stat-card"><strong>21.1%</strong><span>Superficie cultivada con riego</span></article>
+          <article class="stat-card"><strong>79.9%</strong><span>Superficie sin riego</span></article>
+          <article class="stat-card"><strong>93%</strong><span>Productores con m&eacute;todos tradicionales</span></article>
+          <article class="stat-card"><strong>30% a 50%</strong><span>Menor consumo de agua con riego de precisi&oacute;n</span></article>
+        </div>
+        <a class="next-link" href="#parte-4">Sistema FC-28</a>
+      </div>
+      <div class="video-stage">
+        <video src="assets/datos-ec.mp4" controls preload="metadata" title="Datos sobre irrigaci&oacute;n en Ecuador"></video>
+      </div>
+    </section>
+
+    <section class="section story-section alt" id="parte-4" data-step="parte-4">
+      <div class="story-copy">
+        <p class="tag">Sistema IoT</p>
+        <h2>Funcionamiento del sistema con FC-28</h2>
+        <p>El sensor mide humedad, el microcontrolador env&iacute;a datos y la plataforma web muestra el estado del cultivo.</p>
+        <div class="system-flow">
+          <article class="system-step">
+            <span>01</span>
+            <div><strong>Cultivo</strong><p>El suelo cambia su humedad seg&uacute;n clima, riego y absorci&oacute;n de la planta.</p></div>
+          </article>
+          <article class="system-step">
+            <span>02</span>
+            <div><strong>Sensor FC-28</strong><p>Detecta la humedad del suelo y genera una lectura anal&oacute;gica.</p></div>
+          </article>
+          <article class="system-step">
+            <span>03</span>
+            <div><strong>ESP32</strong><p>Procesa el dato y lo env&iacute;a por WiFi hacia la plataforma.</p></div>
+          </article>
+          <article class="system-step">
+            <span>04</span>
+            <div><strong>Dashboard web</strong><p>Muestra estado, gr&aacute;fico y recomendaci&oacute;n de riego.</p></div>
+          </article>
+        </div>
+        <a class="next-link" href="#dashboard">Dashboard</a>
+      </div>
+      <div class="video-stage">
+        <video src="assets/fc28-automatizacion.mp4" controls preload="metadata" title="Funcionamiento del sistema con sensor FC-28"></video>
+      </div>
+    </section>
+
+    <section class="section dashboard" id="dashboard">
+      <div class="section-title">
+        <p>Demostraci&oacute;n interactiva</p>
+        <h2>Dashboard din&aacute;mico de monitoreo</h2>
+        <span>Simula tres escenarios y observa c&oacute;mo cambia la decisi&oacute;n de riego.</span>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="metric big">
+          <span>Humedad actual</span>
+          <h3 id="humidity">72%</h3>
+          <p id="soilStatus" class="status normal">Humedad adecuada</p>
+        </article>
+        <article class="metric">
+          <span>Temperatura</span>
+          <h3 id="temperature">28&deg;C</h3>
+          <p>Ambiente del cultivo</p>
+        </article>
+        <article class="metric">
+          <span>Conexi&oacute;n</span>
+          <h3>Online</h3>
+          <p class="status normal">ESP32 conectado</p>
+        </article>
+        <article class="metric">
+          <span>Riego sugerido</span>
+          <h3 id="irrigation">No activar</h3>
+          <p>Basado en humedad</p>
+        </article>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="humidityChart"></canvas>
+      </div>
+
+      <div class="simulator">
+        <h3>Escenarios de humedad</h3>
+        <p>Selecciona un caso para observar la lectura del sensor en suelo seco, normal o h&uacute;medo.</p>
+        <button type="button" onclick="setScenario('dry')">Suelo seco</button>
+        <button type="button" onclick="setScenario('normal')">Humedad normal</button>
+        <button type="button" onclick="setScenario('wet')">Suelo h&uacute;medo</button>
+      </div>
+      <a class="next-link" href="#parte-5">Riego inteligente</a>
+    </section>
+
+    <section class="section story-section" id="parte-5" data-step="parte-5">
+      <div class="story-copy">
+        <p class="tag">Riego inteligente</p>
+        <h2>Riego de precisi&oacute;n en Ecuador</h2>
+        <p>Medir la humedad del suelo permite regar cuando el cultivo lo necesita, ahorrar agua y mejorar la productividad.</p>
+        <ul class="talking-points">
+          <li>Decisi&oacute;n basada en humedad real del suelo.</li>
+          <li>Menos desperdicio frente a riego por rutina o intuici&oacute;n.</li>
+          <li>Base para escalar a alertas, historial y automatizaci&oacute;n del riego.</li>
+        </ul>
+        <a class="next-link" href="#datos">Resultados</a>
+      </div>
+      <div class="video-stage">
+        <video src="assets/riego-ec.mp4" controls preload="metadata" title="Riego de precisi&oacute;n en Ecuador"></video>
+      </div>
+    </section>
+
+    <section class="section data" id="datos">
+      <div class="section-title">
+        <p>Resultados</p>
+        <h2>Lecturas de humedad y decisi&oacute;n de riego</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Hora</th><th>Humedad</th><th>Interpretaci&oacute;n</th><th>Decisi&oacute;n sugerida</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>08:00</td><td>80%</td><td>Suelo h&uacute;medo</td><td>No regar</td></tr>
+            <tr><td>10:00</td><td>72%</td><td>Humedad adecuada</td><td>No regar</td></tr>
+            <tr><td>12:00</td><td>61%</td><td>Descenso moderado</td><td>Monitorear</td></tr>
+            <tr><td>14:00</td><td>43%</td><td>Cerca del l&iacute;mite</td><td>Preparar riego</td></tr>
+            <tr><td>16:00</td><td>35%</td><td>Suelo seco</td><td>Activar riego</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="conclusion">
+        <h3>Conclusi&oacute;n de impacto</h3>
+        <p>La integraci&oacute;n de sensores, microcontroladores y plataformas web permite aplicar agricultura de precisi&oacute;n de forma accesible. El agricultor puede tomar decisiones basadas en datos reales, reducir desperdicio de agua y supervisar el cultivo de manera remota.</p>
+      </div>
+      <a class="closing-link" href="#gracias" aria-label="Ir a agradecimiento">
+        <span></span>
+        <span></span>
+      </a>
+    </section>
+
+    <section class="section thanks" id="gracias">
+      <div class="thanks-content">
+        <h2>Gracias por su atenci&oacute;n</h2>
+        <p>Supervisi&oacute;n remota de cultivos mediante plataforma web y sensor de humedad FC-28 aplicado a la agricultura de precisi&oacute;n.</p>
+        <div class="thanks-meta">
+          <span>AgroTech</span>
+          <span>Jose Flores</span>
+          <span>Sensor FC-28</span>
+        </div>
+        <a class="next-link" href="#inicio">Volver al inicio</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>AGROTECH &middot; Supervisi&oacute;n Remota de Cultivos &middot; Sensor de Humedad FC-28</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
